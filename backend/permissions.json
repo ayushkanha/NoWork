@@ -1,0 +1,8 @@
+{
+  "file_system": true,
+  "screen": true,
+  "network": true,
+  "terminal": true,
+  "keyboard": true,
+  "launch_apps": true
+}

@@ -1,0 +1,285 @@
+@import url('https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,200..800&family=JetBrains+Mono:wght@100..800&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --color-bg-dark: #080910;
+  --color-surface: #0e1018;
+  --color-border-subtle: rgba(255, 255, 255, 0.07);
+  --color-accent-indigo: #7c6dfa;
+  --color-accent-teal: #4fc4cf;
+  --color-status-green: #10b981;
+  --color-warning-amber: #f0984e;
+  --color-danger-red: #ff5e5e;
+  --color-text-body: #dde2f0;
+  --color-text-muted: rgba(221, 226, 240, 0.4);
+
+  --font-mono: "JetBrains Mono", monospace;
+  --font-grotesque: "Bricolage Grotesque", sans-serif;
+
+  /* Easings */
+  --ease-mechanical: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-overshoot: cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+body {
+  background-color: var(--color-bg-dark);
+  color: var(--color-text-body);
+  font-family: var(--font-grotesque);
+  overflow: hidden;
+  /* Prevent scrolling on the body for the desktop app feel */
+}
+
+/* Custom Scrollbar for logs */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.08);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.15);
+}
+
+/* Animations */
+
+/* 2. Agent Status Dot */
+@keyframes dot-pulse-idle {
+
+  0%,
+  100% {
+    box-shadow: 0 0 0px #10b981;
+    opacity: 1;
+  }
+
+  50% {
+    box-shadow: 0 0 10px #10b981;
+    opacity: 0.5;
+  }
+}
+
+@keyframes dot-pulse-running {
+  0% {
+    box-shadow: 0 0 0px #f0984e;
+  }
+
+  50% {
+    box-shadow: 0 0 14px #f0984e;
+  }
+
+  100% {
+    box-shadow: 0 0 0px #f0984e;
+  }
+}
+
+@keyframes dot-shake {
+
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+
+  25% {
+    transform: translateX(-3px);
+  }
+
+  75% {
+    transform: translateX(3px);
+  }
+}
+
+/* 4. Progress Bar Shimmer */
+@keyframes shimmer {
+  0% {
+    background-position: 100% 0;
+  }
+
+  100% {
+    background-position: -100% 0;
+  }
+}
+
+/* 7. Terminal Cursor */
+@keyframes cursor-blink {
+
+  0%,
+  100% {
+    opacity: 1;
+  }
+
+  50% {
+    opacity: 0;
+  }
+}
+
+/* 10. LangGraph Node Orbit */
+@keyframes orbit {
+  0% {
+    transform: rotate(0deg) translateX(12px) rotate(0deg);
+  }
+
+  100% {
+    transform: rotate(360deg) translateX(12px) rotate(-360deg);
+  }
+}
+
+/* Utility classes for animations */
+.animate-dot-idle {
+  animation: dot-pulse-idle 2400ms ease-in-out infinite;
+}
+
+.animate-dot-running {
+  animation: dot-pulse-running 900ms infinite;
+}
+
+.animate-dot-error {
+  animation: dot-shake 320ms linear;
+}
+
+.animate-shimmer {
+  background-size: 200% 100%;
+  animation: shimmer 2s linear infinite;
+}
+
+.animate-cursor-blink {
+  animation: cursor-blink 530ms step-end infinite;
+}
+
+.animate-spin-slow {
+  animation: spin 3s linear infinite;
+}
+
+@keyframes spin {
+  from {
+    transform: rotate(0deg);
+  }
+
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* New animations for UI redesign */
+@keyframes gradient-xy {
+
+  0%,
+  100% {
+    background-size: 400% 400%;
+    background-position: 0% 0%;
+  }
+
+  25% {
+    background-size: 400% 400%;
+    background-position: 100% 0%;
+  }
+
+  50% {
+    background-size: 400% 400%;
+    background-position: 100% 100%;
+  }
+
+  75% {
+    background-size: 400% 400%;
+    background-position: 0% 100%;
+  }
+}
+
+.animate-gradient-xy {
+  animation: gradient-xy 15s ease infinite;
+}
+
+@keyframes slide-up-fade {
+  from {
+    opacity: 0;
+    transform: translateY(20px) scale(0.95);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.animate-slide-up-fade {
+  animation: slide-up-fade 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Scoped scrollbar for log panels */
+.custom-scrollbar::-webkit-scrollbar {
+  width: 4px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.06);
+  border-radius: 2px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.12);
+}
+
+/* No-scrollbar utility for tool chip rows */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Glassmorphism settings panel */
+.settings-glass-panel {
+  background: rgba(12, 13, 20, 0.82);
+  backdrop-filter: blur(28px) saturate(1.4);
+  -webkit-backdrop-filter: blur(28px) saturate(1.4);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 1.25rem;
+  box-shadow:
+    0 0 0 1px rgba(255, 255, 255, 0.03),
+    0 24px 80px rgba(0, 0, 0, 0.5),
+    0 0 120px rgba(124, 109, 250, 0.04);
+}
+
+/* Premium dock styling for the new UI */
+.dock-glass {
+  background: rgba(10, 11, 16, 0.85);
+  backdrop-filter: blur(32px) saturate(1.5);
+  -webkit-backdrop-filter: blur(32px) saturate(1.5);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow:
+    0 0 0 1px rgba(255, 255, 255, 0.02) inset,
+    0 32px 64px -16px rgba(0, 0, 0, 0.6),
+    0 0 40px rgba(124, 109, 250, 0.1);
+}
+
+/* Premium node for logs */
+.node-glass {
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.03) 0%, rgba(255, 255, 255, 0.01) 100%);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+}
+
+/* Shared label style for settings fields */
+.settings-label {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--color-text-muted);
+  margin-bottom: 0.5rem;
+}
